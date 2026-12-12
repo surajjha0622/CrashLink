@@ -60,13 +60,13 @@ firmware/
   RelayNode/                   receive, de-dup, forward
   GatewayNode/                 receive, hand off to cellular
 hardware/
-  pcb/                         current EasyEDA Pro projects, renders, schematic PDFs
+  pcb/                         current EasyEDA Pro projects, renders, schematic PDFs,Gerbers
   case/                        Fusion 360 exports (STEP, USDZ)
 docs/
   architecture.md              how the three roles fit together
   BOM_Board1_PCB1_*.xlsx       manufacturing BOM, vehicle/gateway board
   BOM_Board2_PCB2_*.xlsx       manufacturing BOM, relay board
-  bom.csv                      older project-level shopping list
+  bom.csv                      Current Simplified shopping list
 archives/                      superseded v1 PCBs and CAD
 assets/images/Journal/         screenshots from the build log
 JOURNAL.md                     day-by-day record of the whole build
@@ -126,6 +126,36 @@ Schematics: [PCB1](hardware/pcb/SCH_Node1,3.pdf) and [PCB2](hardware/pcb/SCH_RNo
 <p align="center">
 <img src="hardware/pcb/3D_RNode.png" width="700">
 </p>
+
+## Bill of Materials
+
+| Component | Qty | Estimated Cost (USD) | Link/Notes |
+|---|---:|---:|---|
+| ESP32-WROOM-32E-N8 Module | 3 | $12.00 | https://robu.in/product/espressif-esp32-wroom-32e-n8-modules/ |
+| RFM95W LoRa | 3 | $23.00 | https://empere.in/product/low-power-transceiver-module-rfm95w-868s2/?stkn=4ac27c757459&variant=36985&gad_source=4&gad_campaignid=23924561674&gbraid=0AAAAACFZ1xMSVVsqrzIvv3DcevHHyWveg&gclid=CjwKCAiAuOnYBhA1EiwAH9Hv_Onz9egp34Ph6pFdnlrscd1Csqtw6LIcKhx4f8GBToSzxCmEEyRLTRoCrUkQAvD_BwE |
+| A7670C-LANS LTE | 2 | $14.00 | LCSC |
+| MAX-M10s GPS | 1 | $12.00 | LCSC |
+| MPU6050 | 1 | $4.00 | From IMU Module Based on MPU6050 |
+| LoRa Antenna | 3 | $4.00 | Robu.in |
+| LTE Antenna | 2 | $5.00 | Robu.in |
+| GPS Antenna | 1 | $2.00 | Robu.in |
+| U.FL's and U.FL to SMA connectors | 6 | $10.00 |  |
+| 18650 Li-ion Battery | 3 | $20.00 | https://robu.in/product/samsung-18650-30q-li-ion-battery/ |
+| 18650 Battery Connector/Holder | 3 | $3.00 | Robu.in |
+| Passives(Resistor,Caps,Diodes,Led's etc.) |  | $3.00 | Robu.in,LCSC |
+| Other PCB Components(USB-C,buck, Logic level Shifter etc.) |  | $10.00 | LCSC,Robu.in |
+| PCB1 | 5 | $15.00 |  |
+| PCB2 | 5 | $10.00 |  |
+| PCB Cleaning Supplies(ESD Brush,99% IPA) | 1 | $5.00 | Robu.in/Amazon |
+| 3D Printed Enclosure | 3 | $20.00 |  |
+| M3 Screws, Brass Inserts |  | $3.00 | Onlyscrews.in |
+| Screw Terminals | 3 | $1.00 | Robu.in |
+| Soldering Station | 1 | $50.00 | https://robu.in/product/1-month-warranty-1259/ |
+| SMD Solder Paste | 1 | $9.00 | Robu.in |
+| Flux | 1 | $5.00 | Robu.in |
+| Fume Extractor | 1 | $21.00 | https://robu.in/product/493-esd-smoke-absorber-fume-extractor-16w/ |
+| Total | = | $261.00 |  |
+
 
 ## License
 
