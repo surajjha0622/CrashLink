@@ -106,10 +106,16 @@ Schematics: [PCB1](hardware/pcb/SCH_Node1,3.pdf) and [PCB2](hardware/pcb/SCH_RNo
 ### Final Assembly
 
 **Vehicle / Gateway Node**
-![Vehicle and Gateway Node Assembly](hardware/case/Vehicle,Gateway Node/Vehicle,Gateway_Node_Assembly.png)
+
+<p align="center">
+<img src="hardware/case/Vehicle,Gateway%20Node/Vehicle,Gateway_Node_Assembly.png" width="700" alt="Vehicle and Gateway Node Assembly">
+</p>
 
 **Relay Node**
-![Relay Node Assembly](hardware/case/Relay Node/Relay_Node_Assembly.png)
+
+<p align="center">
+<img src="hardware/case/Relay%20Node/Relay_Node_Assembly.png" width="700" alt="Relay Node Assembly">
+</p>
 
 ## Bill of Materials
 
