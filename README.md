@@ -2,26 +2,31 @@
 
 A crash alert that still gets out when there is no cell signal.
 
+## Objective
+
+To Build and test a device around its reliability in sending crash alerts when there is no cellular signal.
+1. The device should be able to detect a crash using an IMU and GPS.
+2. The device should be able to send an alert over LTE if there is a cellular signal.
+3. The device should be able to send an alert over LoRa if there is no cellular signal.
+4. Testing the device in real-world scenarios to ensure that it can reliably send crash alerts when there is no cellular signal.
+5. Scalability: The device should be able to work in a network of multiple devices,with the ability to relay messages between devices to ensure that alerts can be sent even if some devices are out of range.
+
+## Motive behind the CrashLink
+
+In India, there are 1.5 lakh road accidents every year, and 50% of them happen in rural areas where there is no cellular signal. 
+The current crash alert systems rely on cellular networks to send alerts, which means that if there is no cellular signal, the alert will not be sent. 
+This can lead to delays in emergency response and can result in fatalities. If there is a reliable alert system that can ensure the alert reaches the 
+competent authority in time, more lives can be saved. 
+
+
+## How it works
+
+Flow of information from the vehicle to the competent authority/Emergency services is as follows:
+
 <p align="center">
 <img src="assets/images/architecture_v1.png" width="900">
 </p>
 
-## The problem
-
-Most of the highway stretches where crashes turn fatal are also the stretches
-with one bar of signal or none at all. An airbag-triggered call to emergency
-services is only useful if the phone, or the car, can actually reach a tower.
-When it cannot, nobody finds out until somebody drives past.
-
-CrashLink adds a second path. If the vehicle can reach LTE, it uses LTE. If it
-cannot, it drops to a long-range 'sub-GHz' radio link and hops the alert through
-cheap relay boxes until it reaches a gateway that *does* have signal. The
-gateway puts it back on the cellular network.
-
-The whole point is that the relays are dumb and cheap, so you can afford to put
-them along the roads that need them.
-
-## Three roles, two boards
 
 | Role | What it does | Board |
 |---|---|---|
@@ -74,35 +79,6 @@ JOURNAL.md                     day-by-day record of the whole build
 
 ## Hardware
 
-### PCB1, vehicle and gateway
-
-Built around an ESP32-WROOM-32E-N8 module rather than a dev board. The first
-revision used a Waveshare ESP32-S3 board at around $11 a unit, which dominated
-the per-node cost for no good reason. Dropping to the bare module meant
-redesigning the power, USB and strapping circuitry from the ESP32-DevKitC v4
-reference design, but it took most of the cost out of the board.
-
-On it:
-
-- **SIMCom A7670C-LANS** LTE Cat-1 modem with a pi matching network and a
-  push-push SIM socket
-- **u-blox MAX-M10S** GNSS receiver. Replaced the NEO-6M of the first revision;
-  it has an integrated LNA and SAW filter, so it behaves with a passive antenna
-- **RFM95W-915S2** sub-GHz radio for the relay link
-- **TDK InvenSense MPU-6050** accelerometer and gyro for crash detection
-- **TI TPS63001** buck-boost, so a single Li-ion cell works from full charge
-  down to flat
-- **CP2102N** USB-to-UART with a USB-C connector for programming
-- Three U.FL connectors (LTE, GNSS, LoRa), a buzzer, three indicator LEDs,
-  four tactile switches and a screw terminal for the battery
-
-### PCB2, relay
-
-The same ESP32 module, the same radio, the same power stage, and nothing else.
-No modem, no SIM, no GPS, no IMU, no buzzer. That is deliberate: a relay only
-has to hear a packet and say it again, and the cheaper it is the more of them
-you can hang along a road. 47 placements against 105 on PCB1.
-
 Schematics: [PCB1](hardware/pcb/SCH_Node1,3.pdf) and [PCB2](hardware/pcb/SCH_RNode.pdf).
 
 ### PCB views
@@ -127,12 +103,20 @@ Schematics: [PCB1](hardware/pcb/SCH_Node1,3.pdf) and [PCB2](hardware/pcb/SCH_RNo
 <img src="hardware/pcb/3D_RNode.png" width="700">
 </p>
 
+### Final Assembly
+
+**Vehicle / Gateway Node**
+![Vehicle and Gateway Node Assembly](hardware/case/Vehicle,Gateway Node/Vehicle%20Gateway%20Node%20Assembly.webp)
+
+**Relay Node**
+![Relay Node Assembly](hardware/case/Relay Node/Relay%20Node%20Assembly.webp)
+
 ## Bill of Materials
 
-| Component | Qty | Estimated Cost (USD) | Link/Notes |
+| Component | Qty | Estimated Cost (USD) | Notes |
 |---|---:|---:|---|
-| ESP32-WROOM-32E-N8 Module | 3 | $12.00 | https://robu.in/product/espressif-esp32-wroom-32e-n8-modules/ |
-| RFM95W LoRa | 3 | $23.00 | https://empere.in/product/low-power-transceiver-module-rfm95w-868s2/?stkn=4ac27c757459&variant=36985&gad_source=4&gad_campaignid=23924561674&gbraid=0AAAAACFZ1xMSVVsqrzIvv3DcevHHyWveg&gclid=CjwKCAiAuOnYBhA1EiwAH9Hv_Onz9egp34Ph6pFdnlrscd1Csqtw6LIcKhx4f8GBToSzxCmEEyRLTRoCrUkQAvD_BwE |
+| ESP32-WROOM-32E-N8 Module | 3 | $12.00 |  |
+| RFM95W LoRa | 3 | $23.00 |  |
 | A7670C-LANS LTE | 2 | $14.00 | LCSC |
 | MAX-M10s GPS | 1 | $12.00 | LCSC |
 | MPU6050 | 1 | $4.00 | From IMU Module Based on MPU6050 |
@@ -140,7 +124,7 @@ Schematics: [PCB1](hardware/pcb/SCH_Node1,3.pdf) and [PCB2](hardware/pcb/SCH_RNo
 | LTE Antenna | 2 | $5.00 | Robu.in |
 | GPS Antenna | 1 | $2.00 | Robu.in |
 | U.FL's and U.FL to SMA connectors | 6 | $10.00 |  |
-| 18650 Li-ion Battery | 3 | $20.00 | https://robu.in/product/samsung-18650-30q-li-ion-battery/ |
+| 18650 Li-ion Battery | 3 | $20.00 |  |
 | 18650 Battery Connector/Holder | 3 | $3.00 | Robu.in |
 | Passives(Resistor,Caps,Diodes,Led's etc.) |  | $3.00 | Robu.in,LCSC |
 | Other PCB Components(USB-C,buck, Logic level Shifter etc.) |  | $10.00 | LCSC,Robu.in |
@@ -150,10 +134,10 @@ Schematics: [PCB1](hardware/pcb/SCH_Node1,3.pdf) and [PCB2](hardware/pcb/SCH_RNo
 | 3D Printed Enclosure | 3 | $20.00 |  |
 | M3 Screws, Brass Inserts |  | $3.00 | Onlyscrews.in |
 | Screw Terminals | 3 | $1.00 | Robu.in |
-| Soldering Station | 1 | $50.00 | https://robu.in/product/1-month-warranty-1259/ |
+| Soldering Station | 1 | $50.00 |  |
 | SMD Solder Paste | 1 | $9.00 | Robu.in |
 | Flux | 1 | $5.00 | Robu.in |
-| Fume Extractor | 1 | $21.00 | https://robu.in/product/493-esd-smoke-absorber-fume-extractor-16w/ |
+| Fume Extractor | 1 | $21.00 | If needed |
 | Total | = | $261.00 |  |
 
 
